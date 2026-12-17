@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082f3d">
+  <meta name="robots" content="noindex">
+  <title>Transcripts · Open Water Field Notes</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="transcript.css">
+  <script type="module" src="reader.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="34" height="34">
+        <span>Open Water <span class="brand-light">/ Field Notes</span></span>
+      </a>
+      <a class="header-link" href="../">Study notes</a>
+    </div>
+  </header>
+  <main class="shell transcript-main">
+    <section class="topic transcript-gate" aria-labelledby="gate-title" id="gate">
+      <p class="eyebrow chapter">PRIVATE STUDY MATERIAL</p>
+      <h1 id="gate-title">Course transcripts</h1>
+      <p class="gate-copy">Enter your password to unlock the timestamped transcripts. The password stays in your browser and the page locks again when you leave.</p>
+      <noscript><p>JavaScript is required to decrypt the transcripts locally in your browser.</p></noscript>
+      <form method="post" class="unlock-form" id="unlock-form" hidden>
+        <label for="transcript-password">Transcript password</label>
+        <div class="search-row">
+          <input id="transcript-password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required aria-describedby="unlock-status">
+          <button type="submit" id="unlock">Unlock</button>
+        </div>
+      </form>
+      <p id="unlock-status" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section class="transcript-reader" id="reader" aria-labelledby="reader-title" hidden>
+      <div class="reader-header">
+        <h1 id="reader-title" tabindex="-1">Course transcripts</h1>
+        <button type="button" class="lock-button" id="lock">Lock transcripts</button>
+      </div>
+      <p id="transcript-intro"></p>
+      <label for="lesson-jump">Jump to a lesson</label>
+      <select id="lesson-jump"></select>
+      <div class="transcript-lessons" id="lessons"></div>
+    </section>
+  </main>
+</body>
+</html>

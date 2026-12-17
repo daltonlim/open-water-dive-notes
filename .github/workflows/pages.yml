@@ -22,8 +22,9 @@ jobs:
           persist-credentials: false
       - name: Stage static files
         run: |
-          mkdir _site
+          mkdir -p _site/transcript
           cp index.html styles.css search.js favicon.svg .nojekyll _site/
+          cp transcript/{index.html,transcript.css,reader.mjs,vault.mjs,transcript.enc} _site/transcript/
       - name: Upload the site
         uses: actions/upload-pages-artifact@v5.0.1
         with:

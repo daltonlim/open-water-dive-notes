@@ -1,10 +1,22 @@
 # Open Water Field Notes
 
-An unofficial, searchable study companion based on the ISC Diver Open Water Diver course. The site contains study notes only, not the original course audio or transcripts.
+An unofficial, searchable study companion based on the ISC Diver Open Water Diver course. The study notes are public; the timestamped transcripts are encrypted and can be unlocked at `/transcript/`. No course audio is hosted here.
 
 ## Preview locally
 
 Run `python3 -m http.server 8000` from this folder, then open <http://localhost:8000>. No package installs or build step are needed. Edit the study notes in `index.html`.
+
+## Update the encrypted transcripts
+
+With Node.js 22 or later, run:
+
+```bash
+node scripts/encrypt-transcript.mjs "/path/to/Full Transcript.md"
+```
+
+By default this uses `~/Library/Application Support/Open Water Field Notes/transcript-password.txt`, generating a random password there on first run. Pass a different password file path as the second argument if needed. Never commit the plaintext transcript or the password.
+
+GitHub Pages serves the encrypted archive publicly. The browser decrypts it locally using the password; this is not server-side authentication or a rate-limited login. Use a randomly generated password. Changing it only protects new archives: old encrypted copies may remain accessible in Git history.
 
 ## Publish with GitHub Pages
 

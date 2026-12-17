@@ -1,0 +1,40 @@
+.transcript-main {
+  max-width: 53rem;
+  padding-block: clamp(2rem, 6vw, 4.5rem);
+}
+
+.transcript-gate { max-width: 33rem; margin-inline: auto; }
+.transcript-main h1 {
+  font: normal clamp(2rem, 5vw, 3rem)/1.08 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.035em;
+}
+
+.gate-copy, #transcript-intro { margin-top: 0.75rem; color: var(--muted); }
+.unlock-form { margin-top: 1.4rem; }
+.transcript-main label { display: block; margin-bottom: 0.35rem; font-weight: 720; }
+#unlock-status { margin-top: 0.65rem; color: var(--muted); }
+#unlock-status:empty { margin-top: 0; }
+.unlock-form button:disabled { cursor: wait; opacity: 0.65; }
+
+.reader-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.lock-button, #lesson-jump {
+  border: 1px solid #809b94;
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+}
+.lock-button { cursor: pointer; }
+.lock-button:hover { background: var(--mint); }
+#transcript-intro { margin-bottom: 1.5rem; }
+#lesson-jump { width: 100%; }
+.transcript-lessons { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.transcript-lesson h2 { font-size: clamp(1.45rem, 4vw, 2rem); margin-bottom: 0.65rem; }
+.transcript-lesson p + p { margin-top: 0.55rem; }
+.transcript-lesson time { color: var(--teal); margin-right: 0.45rem; font-variant-numeric: tabular-nums; }
+
+@media print {
+  .lock-button, .transcript-reader label, #lesson-jump { display: none; }
+  .transcript-lesson { break-inside: auto; }
+}

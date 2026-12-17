@@ -44,6 +44,7 @@ button, input { font: inherit; }
 }
 .brand { display: inline-flex; gap: 0.7rem; align-items: center; font-weight: 720; text-decoration: none; }
 .brand-light { color: var(--mint); font-weight: 450; }
+.header-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 0.85rem; }
 .header-link { color: var(--mint); font-size: 0.93rem; text-underline-offset: 0.25em; }
 .masthead :focus-visible, .hero :focus-visible { outline-color: white; }
 

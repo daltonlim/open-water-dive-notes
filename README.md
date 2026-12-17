@@ -8,8 +8,8 @@ Run `python3 -m http.server 8000` from this folder, then open <http://localhost:
 
 ## Publish with GitHub Pages
 
-1. Push the site to the `main` branch.
-2. In GitHub, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**.
-3. Choose `main` and `/ (root)`, then click **Save**.
+The [Pages workflow](.github/workflows/pages.yml) publishes each push to `main`. You can also redeploy from **Actions → Deploy to GitHub Pages → Run workflow** and select `main`.
+
+If you fork this repo, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** before running the workflow.
 
 Once GitHub finishes the deployment, the site will be available at <https://daltonlim.github.io/open-water-dive-notes/>.

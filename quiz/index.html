@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082f3d">
+  <meta name="description" content="An unofficial practice quiz for Open Water Diver theory, with explanations linked to the study notes.">
+  <title>Quiz · Open Water Field Notes</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="quiz.css">
+  <script type="module" src="quiz.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="34" height="34">
+        <span>Open Water <span class="brand-light">/ Field Notes</span></span>
+      </a>
+      <nav class="header-links" aria-label="Site">
+        <a class="header-link" href="../">Study notes</a>
+        <a class="header-link" href="./" aria-current="page">Quiz</a>
+        <a class="header-link" href="../transcript/">Transcripts</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell quiz-main">
+    <p class="eyebrow chapter">THEORY PRACTICE</p>
+    <h1>Open Water Diver quiz</h1>
+    <p class="quiz-intro">Test your understanding, get an explanation after each answer, and retry anything you missed. This is a practice quiz, not the certification exam.</p>
+    <noscript><p>Enable JavaScript to take the quiz, or <a href="../">read the study notes</a>.</p></noscript>
+
+    <section class="topic quiz-card" id="quiz" aria-label="Practice questions" hidden>
+      <div class="quiz-progress">
+        <label id="progress-label" for="progress"></label>
+        <progress id="progress"></progress>
+      </div>
+      <form id="question-form">
+        <fieldset id="question-fieldset">
+          <legend id="prompt" tabindex="-1"></legend>
+          <div class="quiz-options" id="options"></div>
+        </fieldset>
+        <div class="quiz-actions">
+          <button type="submit" class="button" id="check">Check answer</button>
+        </div>
+      </form>
+      <div class="quiz-feedback" id="feedback" tabindex="-1" hidden>
+        <p><strong id="verdict"></strong></p>
+        <p id="explanation"></p>
+        <a id="review-link" href="../">Review this topic in the study notes</a>
+      </div>
+      <button type="button" class="button" id="next" hidden>Next question</button>
+    </section>
+
+    <section class="topic quiz-card" id="result" aria-labelledby="result-title" hidden>
+      <h2 tabindex="-1" id="result-title">Round complete</h2>
+      <p class="quiz-score" id="score"></p>
+      <div class="quiz-actions">
+        <button type="button" class="button" id="retry">Retry missed questions</button>
+        <button type="button" class="button button-secondary" id="restart">Start full quiz again</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

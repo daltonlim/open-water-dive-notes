@@ -45,7 +45,8 @@ button, input { font: inherit; }
 .brand { display: inline-flex; gap: 0.7rem; align-items: center; font-weight: 720; text-decoration: none; }
 .brand-light { color: var(--mint); font-weight: 450; }
 .header-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 0.85rem; }
-.header-link { color: var(--mint); font-size: 0.93rem; text-underline-offset: 0.25em; }
+.header-link { color: var(--mint); font-size: 0.93rem; text-underline-offset: 0.25em; white-space: nowrap; }
+.header-link[aria-current="page"] { color: white; font-weight: 720; }
 .masthead :focus-visible, .hero :focus-visible { outline-color: white; }
 
 .hero {
@@ -175,7 +176,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.91
 }
 
 @media (max-width: 23rem) {
-  .masthead-inner { min-height: 4rem; }
+  .masthead-inner { min-height: 4rem; padding-block: 0.55rem; }
   .brand { gap: 0.4rem; font-size: 0.86rem; }
   .header-link { font-size: 0.85rem; }
   .topic-nav { grid-template-columns: 1fr; }

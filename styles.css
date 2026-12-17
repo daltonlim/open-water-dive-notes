@@ -127,6 +127,20 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.05rem); }
   text-decoration: none;
 }
 .review-links a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.quick-numbers { margin-top: 2.6rem; }
+.quick-numbers > p:not(.eyebrow) { margin-top: 0.55rem; color: var(--muted); }
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.95rem;
+  margin-top: 1rem;
+}
+.number-group h3 { font-size: clamp(1.45rem, 3vw, 1.75rem); }
+.number-group p { margin-top: 0.65rem; color: var(--muted); }
+.number-group .number-source { font-size: 0.875rem; }
+.number-group strong { font-variant-numeric: tabular-nums; }
+.numbers-example { margin-top: 0.95rem; }
+.numbers-example ol { margin: 0.85rem 0 0; padding-left: 1.25rem; }
 .notes-intro { margin-block: 2.6rem 1.15rem; }
 .notes-intro p { max-width: 41rem; }
 

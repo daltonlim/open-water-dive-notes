@@ -78,7 +78,7 @@ form.addEventListener("submit", async (event) => {
   status.textContent = "Unlocking…";
 
   try {
-    const response = await fetch(new URL("transcript.enc", import.meta.url));
+    const response = await fetch(new URL("transcript.enc", import.meta.url), { cache: "no-store" });
     if (!response.ok) throw new Error("Transcript download failed");
     const archive = new Uint8Array(await response.arrayBuffer());
     const plaintext = await open(archive, secret);

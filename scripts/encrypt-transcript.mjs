@@ -42,8 +42,8 @@ async function getPassword(path) {
 }
 
 const password = await getPassword(passwordArg);
-if (password.length < 24) {
-  throw new Error("Use a randomly generated password of at least 24 characters.");
+if (!password) {
+  throw new Error("The transcript password file is empty.");
 }
 
 const encrypted = await seal(source, password);

@@ -157,6 +157,8 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.05rem); }
 .dive-tables-head .eyebrow { margin: 0 0 0.3rem; color: var(--mint); }
 .dive-tables-head h4 { margin: 0; color: white; font: 1.6rem/1.15 Georgia, "Times New Roman", serif; }
 .dive-tables-head p:not(.eyebrow) { margin-top: 0.4rem; color: #dcece9; font-size: 0.88rem; line-height: 1.45; }
+.dive-tables-head a { display: inline-block; color: var(--mint); text-underline-offset: 0.2em; }
+.dive-tables-head a:focus-visible { outline-color: var(--mint); }
 .dive-tables-app, .dive-tables noscript p { padding: clamp(0.7rem, 2.4vw, 1.15rem); }
 .dive-tables-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; padding: 0.25rem; border-radius: 0.65rem; background: #edf4f1; }
 .dive-tables-switch button {

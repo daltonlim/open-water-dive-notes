@@ -14,6 +14,7 @@ const endGroup = app.querySelector("#dive-ending-group");
 const surfaceTime = app.querySelector("#dive-surface-time");
 const repeatDepth = app.querySelector("#dive-repeat-depth");
 const startGroup = app.querySelector("#dive-starting-group");
+const exampleProfile = document.querySelector("#dive-example-profile");
 const workedExample = document.querySelector("#dive-worked-example");
 const repeatTime = workedExample.querySelector("#dive-repeat-time");
 const exampleFirst = workedExample.querySelector("#dive-example-first");
@@ -207,6 +208,10 @@ function carryIntervalGroup() {
 
 const number = new Intl.NumberFormat("en-AU", { maximumFractionDigits: 8 });
 
+function displayInput(value, unit) {
+  return Number.isFinite(value) ? `${number.format(value)} ${unit}` : "—";
+}
+
 function describeDepth(actual, row) {
   return actual === row ? `${row} m` : `${number.format(actual)} m, rounded up to the ${row} m row`;
 }
@@ -229,6 +234,7 @@ function updateExample() {
   const repeat = lookupRepetitiveDive(secondDepth, startGroup.value);
   const finish = lookupRepeatEnd(repeat, secondTime);
 
+  exampleProfile.textContent = `First dive: ${displayInput(depth, "m")} / ${displayInput(time, "min")} · Surface interval: ${displayInput(minutes, "min")} · Second dive: ${displayInput(secondDepth, "m")} / ${displayInput(secondTime, "min")}.`;
   exampleFirst.textContent = first.error === "above-limit"
     ? `${number.format(time)} min exceeds the ${first.limit} min limit at the ${first.depth} m row. No ending group is available.`
     : errors[first.error] ?? `At ${describeDepth(depth, first.depth)}, look up ${number.format(time)} min${time === first.time ? "" : `, rounded up to the ${first.time} min cell`}. The ending pressure group is ${first.group}.`;

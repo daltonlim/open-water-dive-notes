@@ -15,6 +15,16 @@ test("the GIF example links all three lookups", () => {
   assert.deepEqual(lookupRepeatEnd(repeat, 20), { total: 62, time: 65, depth: 16, limit: 70, group: "I" });
 });
 
+test("editing the first dive to 12 m changes the pressure groups and repeat-dive limit", () => {
+  const first = lookupFirstDive(12, 40);
+  assert.equal(first.group, "E");
+  const interval = lookupSurfaceInterval(first.group, 60);
+  assert.deepEqual(interval, { first: 55, last: 117, group: "D" });
+  const repeat = lookupRepetitiveDive(16, interval.group);
+  assert.deepEqual(repeat, { depth: 16, group: "D", limit: 70, residual: 28, adjusted: 42 });
+  assert.deepEqual(lookupRepeatEnd(repeat, 20), { total: 48, time: 50, depth: 16, limit: 70, group: "G" });
+});
+
 test("the return lookup does not assign a group above the adjusted limit", () => {
   const repeat = lookupRepetitiveDive(16, "F");
   assert.deepEqual(lookupRepeatEnd(repeat, 28), { total: 70, time: 70, depth: 16, limit: 70, group: "J" });

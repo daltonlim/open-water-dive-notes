@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="search.js" defer></script>
   <script src="table-walkthrough.js" defer></script>
-  <script src="dive-table-browser.mjs" type="module"></script>
+  <script src="dive-table-browser.mjs?v=live-profile" type="module"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#study-notes">Skip to study notes</a>
@@ -125,7 +125,7 @@
 
         <section id="dive-table-example" class="topic number-group numbers-example">
           <h3>Practise the table lookup</h3>
-          <p>Example: an 18 m dive for 40 minutes, then a 60-minute surface interval before a second dive to 16 m. A pressure group is a letter the table uses to track estimated residual nitrogen; it is not cylinder pressure.</p>
+          <p>Change the depth and time to see how the pressure group changes. The letter tracks estimated residual nitrogen; it is not cylinder pressure.</p>
           <details class="table-walkthrough">
             <summary>Watch the table walkthrough (23 sec)</summary>
             <figure class="table-walkthrough-frame">
@@ -134,7 +134,7 @@
               </template>
               <div class="table-walkthrough-image"></div>
               <noscript><a href="dive-table-walkthrough.gif">Open the animated walkthrough</a></noscript>
-              <figcaption>Simplified table cells for this example. The written steps are below.</figcaption>
+              <figcaption>The GIF always shows the starting example: 18 m for 40 min, a 60 min surface interval, then a second dive to 16 m.</figcaption>
             </figure>
           </details>
 
@@ -142,7 +142,7 @@
             <div class="dive-tables-head">
               <p class="eyebrow">ISC AIR TABLES / METRIC</p>
               <h4 id="dive-tables-title">Interactive dive tables</h4>
-              <p>Start with the GIF example, or change the values to trace a different lookup.</p>
+              <p><span id="dive-example-profile">First dive: 18 m / 40 min · Surface interval: 60 min · Second dive: 16 m / 20 min.</span> <a href="#dive-worked-example">Read the worked example ↓</a></p>
             </div>
             <noscript><p>Enable JavaScript to use the table browser, or follow the written example below.</p></noscript>
             <div class="dive-tables-app" hidden>

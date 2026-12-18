@@ -141,6 +141,17 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.05rem); }
 .number-group strong { font-variant-numeric: tabular-nums; }
 .numbers-example { margin-top: 0.95rem; }
 .numbers-example ol { margin: 0.85rem 0 0; padding-left: 1.25rem; }
+.table-walkthrough {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+.table-walkthrough summary { cursor: pointer; color: var(--teal); font-weight: 720; }
+.table-walkthrough-frame { margin: 0.65rem 0 0; }
+.table-walkthrough-frame img { display: block; width: 100%; max-width: 720px; height: auto; }
+.table-walkthrough-frame figcaption { margin-top: 0.45rem; color: var(--muted); font-size: 0.875rem; }
 .notes-intro { margin-block: 2.6rem 1.15rem; }
 .notes-intro p { max-width: 41rem; }
 
@@ -198,7 +209,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.91
 
 @media print {
   :root { background: white; color: black; }
-  .masthead, .sidebar, .hero, .search-panel, .empty-state, footer, .skip-link { display: none; }
+  .masthead, .sidebar, .hero, .search-panel, .empty-state, footer, .skip-link, .table-walkthrough { display: none; }
   .main-layout { display: block; width: auto; padding: 0; }
   .topic[hidden] { display: block !important; }
   .quick-review, .topic { border-color: #aaa; background: white; break-inside: avoid; }

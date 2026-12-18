@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="search.js" defer></script>
+  <script src="table-walkthrough.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#study-notes">Skip to study notes</a>
@@ -120,9 +121,20 @@
           </section>
         </div>
 
-        <section class="topic number-group numbers-example">
+        <section id="dive-table-example" class="topic number-group numbers-example">
           <h3>Practise the table lookup</h3>
           <p>Example: an 18 m dive for 40 minutes, then a 60-minute surface interval before a second dive to 16 m. A pressure group is a letter the table uses to track estimated residual nitrogen; it is not cylinder pressure.</p>
+          <details class="table-walkthrough">
+            <summary>Watch the table walkthrough (23 sec)</summary>
+            <figure class="table-walkthrough-frame">
+              <template>
+                <img src="dive-table-walkthrough.gif" width="720" height="526" alt="Animated walkthrough of the same three table lookups explained below.">
+              </template>
+              <div class="table-walkthrough-image"></div>
+              <noscript><a href="dive-table-walkthrough.gif">Open the animated walkthrough</a></noscript>
+              <figcaption>Simplified table cells for this example. The written steps are below.</figcaption>
+            </figure>
+          </details>
           <ol>
             <li><strong>Table 1 — end of the first dive:</strong> Look up the first dive’s maximum depth (18 m) and bottom time (40 min). In this example the ending pressure group is G.</li>
             <li><strong>Table 2 — after the surface interval:</strong> Start at G and find the interval range that includes 60 minutes. The resulting group is F. That letter carries your remaining nitrogen loading into the second dive.</li>

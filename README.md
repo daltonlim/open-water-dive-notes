@@ -6,6 +6,8 @@ An unofficial, searchable study companion based on the ISC Diver Open Water Dive
 
 Run `python3 -m http.server 8000` from this folder, then open <http://localhost:8000>. No package installs or build step are needed. Edit the study notes in `index.html`.
 
+To regenerate the table walkthrough GIF after editing its example, run `uv run --python python3 scripts/make-dive-table-gif.py`. The GIF is checked in; the Pages workflow does not need Pillow or a rendering step.
+
 ## Update the encrypted transcripts
 
 With Node.js 22 or later, run:

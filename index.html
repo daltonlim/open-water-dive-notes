@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="search.js" defer></script>
   <script src="table-walkthrough.js" defer></script>
+  <script src="dive-table-browser.mjs" type="module"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#study-notes">Skip to study notes</a>
@@ -135,6 +136,66 @@
               <figcaption>Simplified table cells for this example. The written steps are below.</figcaption>
             </figure>
           </details>
+
+          <section id="interactive-dive-tables" class="dive-tables" aria-labelledby="dive-tables-title">
+            <h4 id="dive-tables-title">Interactive dive tables</h4>
+            <p>Practise with the metric air tables from the supplied ISC prototype. The inputs start with the GIF example. Use the official ISC master tables and your training for real dives.</p>
+            <noscript><p>Enable JavaScript to use the table browser, or follow the written example below.</p></noscript>
+            <div class="dive-tables-app" hidden>
+              <div class="dive-tables-switch" role="group" aria-label="Choose a dive table">
+                <button type="button" aria-pressed="true" aria-controls="dive-table-1">1 · First dive</button>
+                <button type="button" aria-pressed="false" aria-controls="dive-table-2">2 · Surface interval</button>
+                <button type="button" aria-pressed="false" aria-controls="dive-table-3">3 · Repeat dive</button>
+              </div>
+
+              <section id="dive-table-1" aria-label="Table 1: First dive">
+                <p>Find the depth row, then the first time at or above your bottom time. Read the pressure group above that cell.</p>
+                <div class="dive-table-inputs">
+                  <label for="dive-first-depth">Maximum depth (m)
+                    <input id="dive-first-depth" type="number" step="any" min="0.1" max="40" value="18">
+                  </label>
+                  <label for="dive-bottom-time">Bottom time (min)
+                    <input id="dive-bottom-time" type="number" step="any" min="0.1" value="40">
+                  </label>
+                </div>
+                <p class="dive-table-result" role="status" aria-atomic="true"></p>
+                <button class="dive-table-next" type="button" hidden>Continue to Table 2</button>
+                <div class="dive-table-scroll" tabindex="0" role="region" aria-label="First-dive lookup grid"></div>
+                <p class="dive-table-note">A dash means no usable entry. The prototype’s 100 min cell at 14 m is omitted because it exceeds the listed 90 min limit.</p>
+              </section>
+
+              <section id="dive-table-2" aria-label="Table 2: Surface interval" hidden>
+                <p>Start with your group when you surfaced. Find the band containing your time at the surface and read the new group.</p>
+                <div class="dive-table-inputs">
+                  <label for="dive-ending-group">Group on surfacing
+                    <select id="dive-ending-group"></select>
+                  </label>
+                  <label for="dive-surface-time">Surface interval (whole min)
+                    <input id="dive-surface-time" type="number" min="0" step="1" value="60">
+                  </label>
+                </div>
+                <p class="dive-table-result" role="status" aria-atomic="true"></p>
+                <button class="dive-table-next" type="button" hidden>Continue to Table 3</button>
+                <div class="dive-table-scroll" tabindex="0" role="region" aria-label="Surface-interval lookup grid"></div>
+              </section>
+
+              <section id="dive-table-3" aria-label="Table 3: Repeat dive" hidden>
+                <p>Match the second dive’s depth and the new group. Top = residual nitrogen time (RNT); bottom = adjusted no-decompression limit.</p>
+                <div class="dive-table-inputs">
+                  <label for="dive-repeat-depth">Second dive depth (m)
+                    <input id="dive-repeat-depth" type="number" step="any" min="0.1" max="40" value="16">
+                  </label>
+                  <label for="dive-starting-group">Group after the surface interval
+                    <select id="dive-starting-group"></select>
+                  </label>
+                </div>
+                <p class="dive-table-result" role="status" aria-atomic="true"></p>
+                <div class="dive-table-scroll" tabindex="0" role="region" aria-label="Repeat-dive lookup grid"></div>
+                <p class="dive-table-note">A dash means the source has no entry. A bottom number of 0 means no actual bottom time remains for that cell.</p>
+              </section>
+            </div>
+          </section>
+
           <ol>
             <li><strong>Table 1 — end of the first dive:</strong> Look up the first dive’s maximum depth (18 m) and bottom time (40 min). In this example the ending pressure group is G.</li>
             <li><strong>Table 2 — after the surface interval:</strong> Start at G and find the interval range that includes 60 minutes. The resulting group is F. That letter carries your remaining nitrogen loading into the second dive.</li>

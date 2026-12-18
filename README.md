@@ -8,6 +8,8 @@ Run `python3 -m http.server 8000` from this folder, then open <http://localhost:
 
 To regenerate the table walkthrough GIF after editing its example, run `uv run --python python3 scripts/make-dive-table-gif.py`. The GIF is checked in; the Pages workflow does not need Pillow or a rendering step.
 
+The interactive air tables use the supplied ISC prototype values in `dive-table-data.mjs`. Run `node --test scripts/dive-table-data.test.mjs` to check the example and lookup boundaries.
+
 ## Update the encrypted transcripts
 
 With Node.js 22 or later, run:

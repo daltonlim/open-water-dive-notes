@@ -23,7 +23,8 @@ jobs:
       - name: Stage static files
         run: |
           mkdir -p _site/quiz _site/transcript
-          cp index.html styles.css search.js table-walkthrough.js dive-table-walkthrough.gif favicon.svg .nojekyll _site/
+          cp index.html styles.css search.js favicon.svg .nojekyll _site/
+          cp table-walkthrough.js dive-table-walkthrough.gif dive-table-browser.mjs dive-table-data.mjs _site/
           cp quiz/{index.html,quiz.css,quiz.mjs} _site/quiz/
           cp transcript/{index.html,transcript.css,reader.mjs,vault.mjs,transcript.enc} _site/transcript/
       - name: Upload the site

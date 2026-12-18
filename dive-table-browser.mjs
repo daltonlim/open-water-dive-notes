@@ -98,9 +98,22 @@ function highlight(scroller, table, rowIndex, columnIndex) {
   }
 }
 
-function resultText(panel, text) {
+function showResult(panel, { badge, title, detail, error }) {
   const output = panel.querySelector(".dive-table-result");
-  if (output.textContent !== text) output.textContent = text;
+  const text = error ?? `${title}. ${detail}`;
+  if (output.dataset.result === text) return;
+  output.dataset.result = text;
+  output.closest(".dive-table-summary").classList.toggle("dive-result-error", Boolean(error));
+  if (error) {
+    output.textContent = error;
+    return;
+  }
+  const marker = element("span", badge);
+  marker.className = "dive-result-badge";
+  marker.setAttribute("aria-hidden", "true");
+  const copy = element("div");
+  copy.append(element("strong", title), element("span", detail));
+  output.replaceChildren(marker, copy);
 }
 
 function setNext(panel, group, number) {
@@ -122,10 +135,14 @@ function updateFirst() {
   const time = bottomTime.valueAsNumber;
   const result = lookupFirstDive(depth, time);
   const { group, limit, error } = result;
-  const explanation = error === "above-limit"
-    ? `${time} min exceeds the listed ${limit} min no-decompression limit at the ${result.depth} m row. No ending group returned.`
-    : errors[error] ?? `${depth} m / ${time} min → ${result.depth} m row / ${result.time} min cell → group ${group}. Listed NDL: ${limit} min.`;
-  resultText(firstPanel, explanation);
+  showResult(firstPanel, {
+    badge: group,
+    title: `Ending group ${group}`,
+    detail: `${result.depth} m row · ${result.time} min cell · ${limit} min NDL`,
+    error: error === "above-limit"
+      ? `${time} min exceeds the ${limit} min no-decompression limit at the ${result.depth} m row.`
+      : errors[error],
+  });
   setNext(firstPanel, group, 2);
   highlight(firstGrid, firstTable, DEPTHS.indexOf(result.depth), group ? GROUPS.indexOf(group) + 2 : -1);
 }
@@ -147,8 +164,12 @@ function updateInterval() {
     intervalGrid.scrollTop = 0;
     displayedGroup = start;
   }
-  resultText(intervalPanel, errors[result.error] ??
-    `${minutes} min falls in the ${result.first}–${result.last} min band: group ${start} → group ${result.group}.`);
+  showResult(intervalPanel, {
+    badge: result.group,
+    title: `New group ${result.group}`,
+    detail: `Group ${start} · ${minutes} min falls in the ${result.first}–${result.last} min band.`,
+    error: errors[result.error],
+  });
   setNext(intervalPanel, result.group, 3);
   highlight(intervalGrid, intervalTable, bands.findIndex(({ group }) => group === result.group), 1);
 }
@@ -157,8 +178,12 @@ function updateRepeat() {
   const depth = repeatDepth.valueAsNumber;
   const group = startGroup.value;
   const result = lookupRepetitiveDive(depth, group);
-  resultText(repeatPanel, errors[result.error] ??
-    `${result.depth} m / group ${group} → top: ${result.residual} min RNT. Bottom: ${result.limit} − ${result.residual} = ${result.adjusted} min adjusted limit.`);
+  showResult(repeatPanel, {
+    badge: result.adjusted,
+    title: `${result.adjusted} min adjusted limit`,
+    detail: `${result.depth} m / group ${group} · ${result.residual} min residual. ${result.limit} − ${result.residual} = ${result.adjusted} min.`,
+    error: errors[result.error],
+  });
   highlight(repeatGrid, repeatTable, DEPTHS.indexOf(result.depth), GROUPS.indexOf(group) + 1);
 }
 

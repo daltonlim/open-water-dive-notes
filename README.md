@@ -1,6 +1,6 @@
 # Open Water Field Notes
 
-An unofficial, searchable study companion based on the ISC Diver Open Water Diver course. The study notes and practice quiz (`/quiz/`) are public; the timestamped transcripts are encrypted and can be unlocked at `/transcript/`. No course audio is hosted here.
+An unofficial, searchable study companion based on the ISC Diver Open Water Diver course. The study notes, practice quiz (`/quiz/`), and glossary (`/glossary/`) are public; the timestamped transcripts are encrypted and can be unlocked at `/transcript/`. No course audio is hosted here.
 
 ## Preview locally
 

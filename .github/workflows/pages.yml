@@ -22,11 +22,12 @@ jobs:
           persist-credentials: false
       - name: Stage static files
         run: |
-          mkdir -p _site/quiz _site/transcript
+          mkdir -p _site/quiz _site/transcript _site/glossary
           cp index.html styles.css search.js favicon.svg .nojekyll _site/
           cp table-walkthrough.js dive-table-walkthrough.gif dive-table-browser.mjs dive-table-data.mjs _site/
           cp quiz/{index.html,quiz.css,quiz.mjs} _site/quiz/
           cp transcript/{index.html,transcript.css,reader.mjs,vault.mjs,transcript.enc} _site/transcript/
+          cp glossary/{index.html,glossary.css,glossary.mjs} _site/glossary/
       - name: Upload the site
         uses: actions/upload-pages-artifact@v5.0.1
         with:

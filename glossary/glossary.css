@@ -1,0 +1,33 @@
+.glossary-main { max-width: 56rem; padding-block: clamp(2rem, 6vw, 4rem); }
+.glossary-main h1 { margin: 0; font: clamp(2.35rem, 6vw, 3.75rem)/1.05 Georgia, "Times New Roman", serif; letter-spacing: -0.035em; }
+.glossary-intro { max-width: 42rem; margin-top: 0.65rem; color: var(--muted); }
+.glossary-search { margin-top: 1.4rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 0.7rem; background: white; }
+.glossary-search label { display: block; margin-bottom: 0.35rem; font-size: 0.9rem; font-weight: 720; }
+#glossary-count { min-height: 1.3em; margin-top: 0.4rem; color: var(--muted); font-size: 0.85rem; }
+.glossary-alphabet { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-block: 0.85rem 1.1rem; }
+.glossary-alphabet a { display: grid; place-items: center; min-width: 2.25rem; min-height: 2.25rem; border: 1px solid var(--line); border-radius: 0.4rem; background: white; color: var(--teal); font-weight: 720; text-decoration: none; }
+.glossary-alphabet a:hover { background: var(--mint); }
+.glossary-list { display: grid; gap: 1rem; }
+.glossary-group { display: grid; grid-template-columns: 3.3rem minmax(0, 1fr); align-items: start; gap: 1rem; padding: 1.15rem; border: 1px solid var(--line); border-radius: 0.8rem; background: white; }
+.glossary-group h2 { color: var(--teal); font-size: 2.05rem; }
+.glossary-group dl { margin: 0; min-width: 0; }
+.glossary-entry { padding-block: 0.6rem; }
+.glossary-entry:first-child { padding-top: 0; }
+.glossary-entry:last-child { padding-bottom: 0; }
+.glossary-entry + .glossary-entry { border-top: 1px solid var(--line); }
+.glossary-entry dt { font-weight: 730; line-height: 1.45; }
+.glossary-entry dt span { display: inline-block; margin-left: 0.3rem; padding: 0.05rem 0.4rem; border-radius: 0.35rem; background: #e6f4ee; color: var(--deep); font-size: 0.81rem; font-weight: 600; }
+.glossary-entry dt:target { color: var(--teal); text-decoration: underline; text-underline-offset: 0.24em; }
+.glossary-entry dd { margin: 0.2rem 0 0; color: var(--muted); }
+.glossary-entry dd a { color: var(--teal); text-underline-offset: 0.18em; }
+
+@media (max-width: 34rem) {
+  .glossary-group { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 0.9rem; }
+  .glossary-group h2 { font-size: 1.75rem; }
+}
+
+@media print {
+  .glossary-search, .glossary-alphabet, #glossary-empty { display: none; }
+  .glossary-group[hidden], .glossary-entry[hidden] { display: block !important; }
+  .glossary-entry { break-inside: avoid; }
+}

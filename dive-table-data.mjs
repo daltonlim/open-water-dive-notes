@@ -111,3 +111,11 @@ export function lookupRepetitiveDive(depth, start) {
   const pair = repetitiveDiveCell(row.depth, start);
   return pair ? { ...row, ...pair, group: start } : { ...row, error: "no-cell" };
 }
+
+export function lookupRepeatEnd(repeat, bottomTime) {
+  if (repeat.error) return { error: "no-repeat-cell" };
+  if (!Number.isFinite(bottomTime) || bottomTime <= 0) return { error: "invalid-time" };
+  const total = repeat.residual + bottomTime;
+  if (bottomTime > repeat.adjusted) return { total, error: "above-limit" };
+  return { ...lookupFirstDive(repeat.depth, total), total };
+}

@@ -1,6 +1,6 @@
 import {
   DEPTHS, FIRST_DIVE, GROUPS, intervalBands, firstDiveCell, repetitiveDiveCell,
-  lookupFirstDive, lookupSurfaceInterval, lookupRepetitiveDive,
+  lookupFirstDive, lookupSurfaceInterval, lookupRepetitiveDive, lookupRepeatEnd,
 } from "./dive-table-data.mjs";
 
 const app = document.querySelector(".dive-tables-app");
@@ -14,6 +14,12 @@ const endGroup = app.querySelector("#dive-ending-group");
 const surfaceTime = app.querySelector("#dive-surface-time");
 const repeatDepth = app.querySelector("#dive-repeat-depth");
 const startGroup = app.querySelector("#dive-starting-group");
+const workedExample = document.querySelector("#dive-worked-example");
+const repeatTime = workedExample.querySelector("#dive-repeat-time");
+const exampleFirst = workedExample.querySelector("#dive-example-first");
+const exampleInterval = workedExample.querySelector("#dive-example-interval");
+const exampleRepeat = workedExample.querySelector("#dive-example-repeat");
+const exampleReturn = workedExample.querySelector("#dive-example-return");
 
 const errors = {
   "invalid-depth": "Enter a depth greater than 0 m.",
@@ -158,6 +164,7 @@ function updateInterval() {
   const minutes = surfaceTime.valueAsNumber;
   const result = lookupSurfaceInterval(start, minutes);
   const bands = intervalBands(start);
+  intervalGrid.hidden = !start;
   if (start !== displayedGroup) {
     intervalTable = createTable(intervalGrid, `Table 2 · Starting group ${start}`, ["Band (h:mm)", "New group"],
       bands.map(({ first, last, group }) => [`${hoursAndMinutes(first)}–${hoursAndMinutes(last)}`, group]));
@@ -187,9 +194,69 @@ function updateRepeat() {
   highlight(repeatGrid, repeatTable, DEPTHS.indexOf(result.depth), GROUPS.indexOf(group) + 1);
 }
 
-for (const [select, initial] of [[endGroup, "G"], [startGroup, "F"]]) {
-  select.replaceChildren(...GROUPS.map((group) => element("option", group)));
-  select.value = initial;
+function carryFirstGroup() {
+  const first = lookupFirstDive(firstDepth.valueAsNumber, bottomTime.valueAsNumber);
+  endGroup.value = first.group ?? "";
+  carryIntervalGroup();
+}
+
+function carryIntervalGroup() {
+  const interval = lookupSurfaceInterval(endGroup.value, surfaceTime.valueAsNumber);
+  startGroup.value = interval.group ?? "";
+}
+
+const number = new Intl.NumberFormat("en-AU", { maximumFractionDigits: 8 });
+
+function describeDepth(actual, row) {
+  return actual === row ? `${row} m` : `${number.format(actual)} m, rounded up to the ${row} m row`;
+}
+
+function describeGroup(previous, selected) {
+  if (previous === selected) return "";
+  return previous
+    ? `Independent lookup: you chose group ${selected} instead of group ${previous}. `
+    : `Independent lookup: no group was carried forward, so this uses your selection of group ${selected}. `;
+}
+
+function updateExample() {
+  const depth = firstDepth.valueAsNumber;
+  const time = bottomTime.valueAsNumber;
+  const minutes = surfaceTime.valueAsNumber;
+  const secondDepth = repeatDepth.valueAsNumber;
+  const secondTime = repeatTime.valueAsNumber;
+  const first = lookupFirstDive(depth, time);
+  const interval = lookupSurfaceInterval(endGroup.value, minutes);
+  const repeat = lookupRepetitiveDive(secondDepth, startGroup.value);
+  const finish = lookupRepeatEnd(repeat, secondTime);
+
+  exampleFirst.textContent = first.error === "above-limit"
+    ? `${number.format(time)} min exceeds the ${first.limit} min limit at the ${first.depth} m row. No ending group is available.`
+    : errors[first.error] ?? `At ${describeDepth(depth, first.depth)}, look up ${number.format(time)} min${time === first.time ? "" : `, rounded up to the ${first.time} min cell`}. The ending pressure group is ${first.group}.`;
+
+  exampleInterval.textContent = endGroup.value
+    ? describeGroup(first.group, endGroup.value) + (errors[interval.error] ??
+      `From group ${endGroup.value}, ${minutes} min falls in the ${interval.first}–${interval.last} min band. The new pressure group is ${interval.group}.`)
+    : "A starting pressure group is needed. Fix Table 1 or choose a group in Table 2 for an independent lookup.";
+
+  exampleRepeat.textContent = startGroup.value
+    ? describeGroup(interval.group, startGroup.value) + (errors[repeat.error] ??
+      `Use ${describeDepth(secondDepth, repeat.depth)} and group ${repeat.group}. Top: ${repeat.residual} min of residual nitrogen time. Bottom: ${repeat.limit} − ${repeat.residual} = ${repeat.adjusted} min adjusted no-decompression limit.`)
+    : "A starting pressure group is needed. Fix Table 2 or choose a group in Table 3 for an independent lookup.";
+
+  const summary = finish.error === "no-repeat-cell"
+    ? "Find a valid Table 3 cell to calculate total nitrogen time and the ending group."
+    : finish.error === "invalid-time"
+      ? "Enter a second-dive bottom time greater than 0 minutes."
+      : finish.error === "above-limit"
+        ? `${number.format(secondTime)} min exceeds the ${repeat.adjusted} min adjusted limit. No ending group is available for this example.`
+        : `${repeat.residual} + ${number.format(secondTime)} = ${number.format(finish.total)} min total nitrogen time. Return to Table 1 at ${finish.depth} m${finish.total === finish.time ? ` and use the ${finish.time} min cell` : ` and round up to the ${finish.time} min cell`}: ending group ${finish.group}.`;
+  if (exampleReturn.textContent !== summary) exampleReturn.textContent = summary;
+}
+
+for (const select of [endGroup, startGroup]) {
+  const placeholder = element("option", "Choose a group");
+  placeholder.value = "";
+  select.replaceChildren(placeholder, ...GROUPS.map((group) => element("option", group)));
 }
 
 const firstTable = createTable(firstGrid, "Table 1 · Bottom time (minutes) → ending group", ["Depth", "NDL", ...GROUPS],
@@ -201,19 +268,28 @@ const repeatTable = createTable(repeatGrid, "Table 3 · Residual time / adjusted
   })]));
 
 const renderers = [updateFirst, updateInterval, updateRepeat];
-for (const [controls, render] of [
-  [[firstDepth, bottomTime], updateFirst],
-  [[endGroup, surfaceTime], updateInterval],
+for (const [controls, render, carry] of [
+  [[firstDepth, bottomTime], updateFirst, carryFirstGroup],
+  [[endGroup, surfaceTime], updateInterval, carryIntervalGroup],
   [[repeatDepth, startGroup], updateRepeat],
 ]) {
-  for (const control of controls) control.addEventListener("input", render);
+  for (const control of controls) {
+    control.addEventListener("input", () => {
+      carry?.();
+      render();
+      updateExample();
+    });
+  }
 }
+repeatTime.addEventListener("input", updateExample);
 switches.forEach((button, index) => button.addEventListener("click", () => showPanel(index)));
 firstPanel.querySelector(".dive-table-next").addEventListener("click", () => {
   const { group } = lookupFirstDive(firstDepth.valueAsNumber, bottomTime.valueAsNumber);
   if (!group) return;
   endGroup.value = group;
+  carryIntervalGroup();
   showPanel(1);
+  updateExample();
   endGroup.focus();
 });
 intervalPanel.querySelector(".dive-table-next").addEventListener("click", () => {
@@ -221,8 +297,13 @@ intervalPanel.querySelector(".dive-table-next").addEventListener("click", () => 
   if (!group) return;
   startGroup.value = group;
   showPanel(2);
+  updateExample();
   startGroup.focus();
 });
 
 app.hidden = false;
+workedExample.querySelector("#dive-example-live").hidden = false;
+workedExample.querySelector("#dive-example-controls").hidden = false;
+carryFirstGroup();
 showPanel(0);
+updateExample();

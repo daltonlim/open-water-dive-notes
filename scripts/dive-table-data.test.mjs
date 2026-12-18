@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   DEPTHS, FIRST_DIVE, GROUPS, intervalBands, firstDiveCell, repetitiveDiveCell,
-  lookupFirstDive, lookupSurfaceInterval, lookupRepetitiveDive,
+  lookupFirstDive, lookupSurfaceInterval, lookupRepetitiveDive, lookupRepeatEnd,
 } from "../dive-table-data.mjs";
 
 test("the GIF example links all three lookups", () => {
@@ -12,7 +12,16 @@ test("the GIF example links all three lookups", () => {
   assert.deepEqual(interval, { first: 41, last: 75, group: "F" });
   const repeat = lookupRepetitiveDive(16, interval.group);
   assert.deepEqual(repeat, { depth: 16, group: "F", limit: 70, residual: 42, adjusted: 28 });
-  assert.equal(lookupFirstDive(16, repeat.residual + 20).group, "I");
+  assert.deepEqual(lookupRepeatEnd(repeat, 20), { total: 62, time: 65, depth: 16, limit: 70, group: "I" });
+});
+
+test("the return lookup does not assign a group above the adjusted limit", () => {
+  const repeat = lookupRepetitiveDive(16, "F");
+  assert.deepEqual(lookupRepeatEnd(repeat, 28), { total: 70, time: 70, depth: 16, limit: 70, group: "J" });
+  assert.deepEqual(lookupRepeatEnd(repeat, 29), { total: 71, error: "above-limit" });
+  assert.deepEqual(lookupRepeatEnd(repeat, 0), { error: "invalid-time" });
+  assert.deepEqual(lookupRepeatEnd(lookupRepetitiveDive(16, "I"), 1), { total: 71, error: "above-limit" });
+  assert.deepEqual(lookupRepeatEnd(lookupRepetitiveDive(16, "J"), 20), { error: "no-repeat-cell" });
 });
 
 test("depth and bottom time round up without moving the group labels", () => {

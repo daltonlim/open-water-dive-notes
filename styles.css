@@ -231,6 +231,11 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.05rem); }
 .dive-table-adjusted { display: block; color: #892b2b; font-weight: 720; }
 .dive-cell-match .dive-table-adjusted { color: white; border-top: 1px solid #ffffff80; }
 .dive-table-scroll caption, .dive-table-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dive-worked-example { margin-top: 1.15rem; }
+.dive-worked-example h4 { margin: 0; font-size: 1.15rem; }
+.dive-worked-example .dive-table-inputs { max-width: 17rem; grid-template-columns: minmax(0, 1fr); margin-top: 0.9rem; }
+.dive-worked-example #dive-example-return { padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: #eaf6f0; color: var(--ink); }
+.dive-worked-example .dive-table-note { font-size: 0.85rem; }
 .notes-intro { margin-block: 2.6rem 1.15rem; }
 .notes-intro p { max-width: 41rem; }
 

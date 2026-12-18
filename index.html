@@ -129,7 +129,7 @@
             <summary>Watch the table walkthrough (23 sec)</summary>
             <figure class="table-walkthrough-frame">
               <template>
-                <img src="dive-table-walkthrough.gif" width="720" height="526" alt="Animated walkthrough of the same three table lookups explained below.">
+                <img src="dive-table-walkthrough.gif" width="720" height="526" alt="Animated walkthrough using the starting example: 18 m for 40 min, a 60-minute interval, then a 16 m dive.">
               </template>
               <div class="table-walkthrough-image"></div>
               <noscript><a href="dive-table-walkthrough.gif">Open the animated walkthrough</a></noscript>
@@ -209,12 +209,22 @@
             <p class="dive-tables-source">Study aid based on the ISC prototype. For actual dives, use the official ISC master tables and your training.</p>
           </section>
 
-          <ol>
-            <li><strong>Table 1 — end of the first dive:</strong> Look up the first dive’s maximum depth (18 m) and bottom time (40 min). In this example the ending pressure group is G.</li>
-            <li><strong>Table 2 — after the surface interval:</strong> Start at G and find the interval range that includes 60 minutes. The resulting group is F. That letter carries your remaining nitrogen loading into the second dive.</li>
-            <li><strong>Table 3 — at the second dive’s depth:</strong> Cross-reference group F with 16 m. The <em>top</em> number, 42 min, is residual nitrogen time: the table’s equivalent time already used at that depth, not minutes you spent underwater on either dive. The <em>bottom</em> number, 28 min, is the adjusted no-decompression limit: <strong>70 min for a fresh dive − 42 min already accounted for = 28 min</strong> of actual bottom time in this example.</li>
-          </ol>
-          <p>If you actually spend 20 minutes on that second dive, the table counts 42 + 20 = 62 minutes of total nitrogen time when you return to Table 1 to find your new ending group. Use your current ISC table to confirm the cells; 28 minutes is a table exercise, not a target or a gas plan.</p>
+          <section id="dive-worked-example" class="dive-worked-example" aria-labelledby="dive-example-title">
+            <h4 id="dive-example-title">Worked example</h4>
+            <p id="dive-example-live" hidden>These steps update as you change the inputs above. Pressure groups carry forward automatically; if you choose a different group, that lookup is shown separately.</p>
+            <ol>
+              <li><strong>Table 1 — end of the first dive:</strong> <span id="dive-example-first">Look up 18 m for 40 min. The ending pressure group is G.</span></li>
+              <li><strong>Table 2 — after the surface interval:</strong> <span id="dive-example-interval">From G, 60 min falls in the 41–75 min band. The new pressure group is F.</span></li>
+              <li><strong>Table 3 — at the second dive’s depth:</strong> <span id="dive-example-repeat">At 16 m in group F, the top number is 42 min of residual nitrogen time. The bottom number is the adjusted limit: 70 − 42 = 28 min.</span></li>
+            </ol>
+            <div class="dive-table-inputs" id="dive-example-controls" hidden>
+              <label for="dive-repeat-time">Second dive bottom time (min)
+                <input id="dive-repeat-time" type="number" step="any" min="0.1" value="20">
+              </label>
+            </div>
+            <p id="dive-example-return" role="status" aria-atomic="true">Add 42 min of residual time to 20 min of actual bottom time: 62 min total nitrogen time. In Table 1 at 16 m, round up to the 65 min cell to find ending group I.</p>
+            <p class="dive-table-note">Residual nitrogen time is a table allowance, not time actually spent underwater. The adjusted limit is for this study example, not a dive target or gas plan.</p>
+          </section>
         </section>
       </section>
 
